@@ -1,16 +1,16 @@
-import React from 'react'
-import { Routes, Route } from "react-router-dom";
+import BootIntro from './components/ui/BootIntro.jsx';
+import TerminalBackground from './components/ui/TerminalBackground.jsx';
+// import { Routes, Route } from "react-router-dom";
 
 function App() {
-
   return (
-    <>
-      <h1>Hello All</h1>
+    <TerminalBackground>
+      <BootIntro />
       {/* <Routes>
         <Route path="/" element={<Home />} />
       </Routes> */}
-    </>
-  )
+    </TerminalBackground>
+  );
 }
 
-export default App
+export default App;
