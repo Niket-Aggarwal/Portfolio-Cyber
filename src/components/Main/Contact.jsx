@@ -1,5 +1,5 @@
 import { useState } from "react"; 
-import { sendContactForm } from "../../utility/Work";
+import { sendContactForm } from "../../utility/work";
 
 const SOCIALS = [
   { label: "Email", value: "niketaggarwal2208@gmail.com", href: "mailto:niketaggarwal2208@gmail.com" },
