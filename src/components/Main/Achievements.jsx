@@ -33,7 +33,7 @@ const ACHIEVEMENTS = [
     issuer: "TryHackMe",
     detail:
       "Completed the Pre Security learning path, covering cybersecurity fundamentals, networking, web technologies and foundational security concepts",
-    year: "2025",
+    year: "2026",
     hasCertificate: false,
     certificate: null,
     link: "https://tryhackme.com/certificate/THM-75PY5Q0SG5",
@@ -45,7 +45,7 @@ const ACHIEVEMENTS = [
     issuer: "TryHackMe",
     detail:
       "Completed the Cyber Security 101 learning path, developing foundational knowledge of security principles, threat analysis, defensive security and offensive security",
-    year: "2025",
+    year: "2026",
     hasCertificate: null,
     certificate: null,
     link: "https://tryhackme.com/certificate/THM-75PY5Q0SG5",

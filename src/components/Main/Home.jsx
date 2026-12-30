@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
 
 const FOCUS_AREAS = [
   { label: "SOC", value: "Security Monitoring & Threat Detection" },
@@ -7,13 +7,49 @@ const FOCUS_AREAS = [
   { label: "SECURITY", value: "Security Assessment & Defense" }
 ];
 
+const RESUME_TRACKS = [
+  {
+    key: "SOC L1 Analyst",
+    label: "SOC Analyst",
+    file: "/SOC_Resume.pdf",
+  },
+  {
+    key: "VAPT",
+    label: "VAPT / Pentester",
+    file: "/VAPT_Resume.pdf",
+  }
+];
+
 function scrollToSection(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 }
 
 export default function Home() {
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setDropdownOpen(false);
+      }
+    };
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setDropdownOpen(false);
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
   return (
-    <section id="home" className="flex min-h-[calc(100vh-4rem)] flex-col justify-center py-8 sm:py-12">
+    <section
+      id="home"
+      className="flex min-h-[calc(100vh-4rem)] flex-col justify-center py-8 sm:py-12"
+    >
       <p className="font-mono text-xs text-gray-400 sm:text-sm">
         <span className="text-emerald-400">root@niket</span>
         <span className="text-white">:~$ whoami</span>
@@ -29,17 +65,37 @@ export default function Home() {
         Passionate about cybersecurity, problem-solving and building practical solutions that improve security,
         reduce risk and protect systems against evolving threats
       </p>
-      <div className="mt-8 flex flex-wrap gap-4 font-mono text-xs uppercase tracking-wider">
+      <div className="mt-8 flex flex-wrap items-center gap-4 font-mono text-xs uppercase tracking-wider">
         <button type="button" onClick={() => scrollToSection("projects")}
           className="cursor-pointer rounded border border-emerald-500/60 bg-emerald-500/15 px-5 py-2.5 text-emerald-300 transition hover:bg-emerald-500/25"
         >
           &gt; ls projects
         </button>
-        <Link to="/terminal"
-          className="cursor-pointer rounded border border-white/15 bg-white/5 px-5 py-2.5 text-gray-300 transition hover:border-emerald-500/40 hover:text-white"
-        >
-          launch terminal
-        </Link>
+        <div ref={dropdownRef} className="relative">
+          <button type="button" onClick={() => setDropdownOpen((prev) => !prev)} aria-expanded={dropdownOpen} aria-haspopup="menu"
+            className="flex cursor-pointer items-center gap-2 rounded border border-white/15 bg-white/5 px-5 py-2.5 text-gray-200 transition hover:border-emerald-500/50 hover:text-emerald-300"
+          >
+            <span>cd resume/</span>
+            <span className={`text-[10px] transition-transform duration-200 ${dropdownOpen ? "rotate-180" : ""}`}>
+              ▼
+            </span>
+          </button>
+          {dropdownOpen && (
+            <div role="menu"
+              className="absolute left-0 z-30 mt-2 w-48 overflow-hidden rounded border border-emerald-500/35 bg-[#090b0f]/95 py-1 shadow-xl backdrop-blur-md"
+            >
+              {RESUME_TRACKS.map((track) => (
+                <a key={track.key} href={track.file} target="_blank" rel="noreferrer" role="menuitem"
+                  onClick={() => setDropdownOpen(false)}
+                  className="flex w-full items-center justify-between px-4 py-2.5 text-left text-xs text-gray-300 transition hover:bg-emerald-500/15 hover:text-emerald-300"
+                >
+                  <span>{track.key}</span>
+                  <span className="text-[10px] text-gray-500">PDF ↗</span>
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
       <div className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4">
         {FOCUS_AREAS.map((item) => (

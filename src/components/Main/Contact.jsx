@@ -114,7 +114,7 @@ export default function Contact() {
       </div>
 
       <div className="grid gap-8 lg:grid-cols-5 lg:gap-6">
-        <div className="order-2 space-y-4 font-mono sm:rounded sm:border sm:border-white/10 sm:bg-[#090b0f]/90 sm:p-5 lg:order-1 lg:col-span-2">
+        <div className="space-y-4 border-b border-white/10 pb-8 font-mono sm:rounded sm:border sm:border-white/10 sm:bg-[#090b0f]/90 sm:p-5 lg:col-span-2">
           <p className="text-xs tracking-widest text-emerald-400">
             :: DIRECT_CHANNELS
           </p>
@@ -137,7 +137,7 @@ export default function Contact() {
           </div>
         </div>
         <form noValidate onSubmit={handleSubmit}
-          className="order-1 space-y-4 font-mono text-xs sm:rounded sm:border sm:border-emerald-500/30 sm:bg-[#090b0f]/95 sm:p-5 lg:order-2 lg:col-span-3"
+          className="space-y-4 font-mono text-xs sm:rounded sm:border sm:border-emerald-500/30 sm:bg-[#090b0f]/95 sm:p-5 lg:col-span-3"
         >
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="flex flex-col gap-1.5">

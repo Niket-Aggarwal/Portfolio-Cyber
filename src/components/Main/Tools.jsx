@@ -1,6 +1,6 @@
 const TOOL_GROUPS = [
   {
-    group: "SOC_&_THREAT_DETECTION",
+    group: "SOC & THREAT_DETECTION",
     description: "Security monitoring, threat detection and incident investigation.",
     items: [
       "Splunk SIEM",
@@ -13,7 +13,7 @@ const TOOL_GROUPS = [
     ]
   },
   {
-    group: "VAPT_&_WEB_SECURITY",
+    group: "VAPT & WEB_SECURITY",
     description: "Vulnerability discovery, penetration testing and web application security.",
     items: [
       "Nmap",
@@ -27,7 +27,7 @@ const TOOL_GROUPS = [
     ]
   },
   {
-    group: "NETWORK_&_RECONNAISSANCE",
+    group: "NETWORK & RECONNAISSANCE",
     description: "Network fundamentals, service discovery and traffic analysis.",
     items: [
       "TCP/IP",
@@ -39,7 +39,7 @@ const TOOL_GROUPS = [
     ]
   },
   {
-    group: "PROGRAMMING_&_SCRIPTING",
+    group: "PROGRAMMING & SCRIPTING",
     description: "Scripting for security tasks and automation.",
     items: [
       "Python", "bash"
