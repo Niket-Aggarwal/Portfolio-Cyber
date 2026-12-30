@@ -1,4 +1,4 @@
-# Niket Aggarwal — Cybersecurity Portfolio
+# Niket Aggarwal - Cybersecurity Portfolio
 
 A terminal-themed cybersecurity portfolio built with **React**, **Vite**, and **Tailwind CSS**, featuring a clean developer/security-analyst layout
 
