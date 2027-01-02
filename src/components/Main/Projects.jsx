@@ -37,6 +37,18 @@ const PROJECTS = [
   },
   {
     id: "04",
+    name: "Digital Forensics - Deleted File Recovery Using FTK Imager & Autopsy",
+    domain: "Digital Forensics",
+    about:
+      "Performed a hands on digital forensic investigation in a controlled lab environment to recover deleted confidential files from a USB pendrive. Used FTK Imager to create a forensic disk image in E01 format and Autopsy to analyse the acquired evidence, identify deleted files, examine file system information and extract recoverable data",
+    tools: ["FTK Imager", "Autopsy", "E01 Forensic Image"],
+    links: {
+      github: null,
+      medium: "https://medium.com/@21.xiia.niketaggarwal/recovering-deleted-files-1551d274753c?sharedUserId=21.xiia.niketaggarwal"
+    }
+  },
+  {
+    id: "05",
     name: "Ransomware Impact Simulation",
     domain: "VAPT / Security Assessment",
     about:
@@ -48,7 +60,7 @@ const PROJECTS = [
     }
   },
   {
-    id: "05",
+    id: "06",
     name: "DVWA Web Application Security Testing",
     domain: "VAPT / Web Application Security",
     about:
@@ -57,8 +69,8 @@ const PROJECTS = [
     links: {
       github: null,
       medium: "https://medium.com/@21.xiia.niketaggarwal/working-with-metasploitable2-e15f32d72c81?sharedUserId=21.xiia.niketaggarwal",
-    },
-  },
+    }
+  }
 ];
 
 export default function Projects() {
